@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Worksheet: Science & Technology in Daily Lives</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --oxford-blue: #002147;
+            --academic-gold: #CFB53B;
+            --paper-bg: #F9F7F1;
+            --text-main: #1a1a1a;
+            --danger-red: #8B0000;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background-color: #e8e6df;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .exam-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--paper-bg);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border-top: 15px solid var(--oxford-blue);
+            min-height: 100vh;
+        }
+
+        .exam-header {
+            text-align: center;
+            padding: 3rem 3rem 1.5rem;
+            background-color: #ffffff;
+        }
+
+        .exam-header h1 {
+            color: var(--oxford-blue);
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--academic-gold);
+            padding-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .student-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            text-align: left;
+            background: #f8fafc;
+            padding: 1.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .student-details label {
+            display: block;
+            font-weight: bold;
+            color: var(--oxford-blue);
+            margin-bottom: 0.3rem;
+        }
+
+        .student-details input {
+            width: 100%;
+            padding: 0.5rem;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.1rem;
+            border: 1px solid #94a3b8;
+            border-radius: 2px;
+            background: white;
+        }
+
+        .timer-bar {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(90deg, var(--oxford-blue) 0%, #003366 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            font-size: 1.25rem;
+            border-bottom: 3px solid var(--academic-gold);
+        }
+
+        .timer-pulse {
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .timer-pulse.warning { color: #ffcccc; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; color: #ff4d4d; } 100% { opacity: 1; } }
+
+        .questions-wrapper { padding: 2rem 3rem; }
+
+        .section-header {
+            background-color: var(--oxford-blue);
+            color: white;
+            padding: 1rem 1.5rem;
+            margin: 2rem 0 1.5rem 0;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-left: 6px solid var(--academic-gold);
+        }
+
+        .section-desc {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .q-number { font-weight: bold; color: var(--academic-gold); font-size: 1.2rem; margin-right: 0.5rem; }
+        .q-text { font-size: 1.2rem; font-weight: bold; color: var(--oxford-blue); margin-bottom: 1rem; }
+
+        /* Multiple Choice */
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+        .option-label {
+            display: flex; align-items: center; padding: 0.75rem 1rem;
+            background-color: #f8fafc; border: 1px solid #e2e8f0;
+            border-radius: 4px; cursor: pointer; transition: all 0.2s ease; font-size: 1.1rem;
+        }
+        .option-label:hover { background-color: #eff6ff; border-color: #bfdbfe; }
+        .option-label input[type="radio"] { margin-right: 1rem; transform: scale(1.2); accent-color: var(--oxford-blue); }
+
+        /* Text Inputs (Part B) */
+        .short-input {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.2rem; padding: 0.5rem; width: 100%; max-width: 400px;
+            border: 0; border-bottom: 2px dashed #94a3b8; outline: none;
+            background: transparent; color: var(--oxford-blue); font-weight: bold;
+        }
+        .short-input:focus { border-bottom-color: var(--oxford-blue); }
+
+        /* Textarea (Part C) */
+        .long-input {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.1rem; padding: 1rem; width: 100%; min-height: 150px;
+            border: 1px solid #94a3b8; border-radius: 4px; resize: vertical;
+            background: #f8fafc; line-height: 1.5;
+        }
+        .long-input:focus { border-color: var(--oxford-blue); outline: none; box-shadow: inset 0 0 5px rgba(0,33,71,0.1); }
+
+        .submit-area { text-align: center; padding: 2rem 3rem 4rem; background-color: #ffffff; border-top: 1px dashed #ccc; }
+        .btn-submit {
+            background-color: var(--oxford-blue); color: white;
+            font-family: "Times New Roman", Times, serif; font-size: 1.5rem; font-weight: bold;
+            padding: 1rem 3rem; border: none; border-radius: 4px; cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s;
+        }
+        .btn-submit:hover { background-color: #003366; transform: translateY(-2px); }
+
+        /* Results Screen */
+        #results-screen { display: none; padding: 4rem 3rem; background: #ffffff; }
+        .score-banner {
+            background: linear-gradient(135deg, var(--oxford-blue), #001122);
+            color: white; padding: 3rem; text-align: center; border-radius: 8px;
+            margin-bottom: 3rem; border-bottom: 6px solid var(--academic-gold);
+        }
+        .score-banner h2 { font-size: 3.5rem; margin-bottom: 0.5rem; color: var(--academic-gold); }
+        .score-banner p { font-size: 1.5rem; opacity: 0.9; }
+
+        .btn-download {
+            background-color: var(--academic-gold); color: var(--oxford-blue);
+            font-family: "Times New Roman", Times, serif; font-size: 1.3rem; font-weight: bold;
+            padding: 1rem 2.5rem; border: none; border-radius: 4px; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.2s ease; margin-top: 2rem;
+        }
+        .btn-download:hover { background-color: #e6ce5a; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+
+    <div class="exam-container" id="app-container">
+        
+        <div class="timer-bar" id="timer-bar">
+            <div><strong>Time Remaining</strong></div>
+            <div class="timer-pulse" id="timer-display">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span id="time-left">20:00</span>
+            </div>
+        </div>
+
+        <div id="quiz-screen">
+            <header class="exam-header">
+                <h1>Official Student Worksheet</h1>
+                <p class="text-xl italic mt-2">Module 1: Science & Technology in Daily Lives</p>
+                
+                <div class="student-details">
+                    <div>
+                        <label for="student-name">Student Name:</label>
+                        <input type="text" id="student-name" placeholder="Enter full name..." required>
+                    </div>
+                    <div>
+                        <label for="student-class">Class:</label>
+                        <input type="text" id="student-class" value="Grade 9 / SMBP 3.4" readonly>
+                    </div>
+                    <div>
+                        <label for="student-date">Date:</label>
+                        <input type="date" id="student-date" required>
+                    </div>
+                </div>
+            </header>
+
+            <form id="exam-form">
+                <div class="questions-wrapper">
+                    
+                    <!-- PART A -->
+                    <div class="section-header">Part A — Multiple Choice</div>
+                    <p class="section-desc">Select the best answer for each question. (10 marks)</p>
+                    <div id="part-a-container"></div>
+
+                    <!-- PART B -->
+                    <div class="section-header">Part B — Short Answer</div>
+                    <p class="section-desc">Provide a one or two-word answer for each statement. (10 marks)</p>
+                    <div id="part-b-container"></div>
+
+                    <!-- PART C -->
+                    <div class="section-header">Part C — Short Response</div>
+                    <p class="section-desc">Write your answer clearly in the box below. (5 marks)</p>
+                    <div class="question-card">
+                        <div class="q-text">List the 7 EDP steps in the correct order and give ONE real example of a technology from any historical era:</div>
+                        <textarea id="part-c-answer" class="long-input" placeholder="Type your response here... Include the 7 steps and your technology example."></textarea>
+                    </div>
+
+                </div>
+
+                <div class="submit-area">
+                    <button type="button" class="btn-submit" onclick="confirmSubmission()">Submit Worksheet</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div id="results-screen">
+            <div class="score-banner">
+                <h2 id="final-score-text">0 / 25</h2>
+                <p id="final-percentage-text">0% - Worksheet Completed</p>
+                
+                <button onclick="generateWordReport()" class="btn-download mx-auto mt-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Download Grading Report (.doc)
+                </button>
+            </div>
+            <div class="text-center mt-8">
+                <h3 class="text-2xl font-bold text-[#002147] mb-4">Assessment Successfully Processed.</h3>
+                <p class="text-lg text-gray-700 max-w-2xl mx-auto">Your personalized document contains your score breakdown, automated feedback highlighting strengths and weaknesses, and item-by-item corrections.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Data Structures
+        const partA = [
+            { n: 1, q: "Science is the study of the ___ world.", opts: { A: "artificial", B: "natural", C: "digital", D: "imaginary" }, ans: "B" },
+            { n: 2, q: "Technology applies science to ___.", opts: { A: "confuse", B: "solve problems", C: "waste time", D: "stop work" }, ans: "B" },
+            { n: 3, q: "The first EDP step is to ___.", opts: { A: "Test", B: "Improve", C: "Define", D: "Create" }, ans: "C" },
+            { n: 4, q: "A prototype is a ___.", opts: { A: "final product", B: "first test model", C: "constraint", D: "report" }, ans: "B" },
+            { n: 5, q: "Brainstorming ideas freely happens in the ___ step.", opts: { A: "Plan", B: "Imagine", C: "Test", D: "Define" }, ans: "B" },
+            { n: 6, q: "The steam engine belongs to the ___ Age.", opts: { A: "Information", B: "Intelligence", C: "Industrial", D: "Digital" }, ans: "C" },
+            { n: 7, q: "MRI and telemedicine are used in ___.", opts: { A: "Agriculture", B: "Healthcare", C: "Logistics", D: "Energy" }, ans: "B" },
+            { n: 8, q: "GPS and delivery apps support ___.", opts: { A: "Logistics", B: "Farming", C: "Energy", D: "Music" }, ans: "A" },
+            { n: 9, q: "The EDP is best described as a ___.", opts: { A: "straight line", B: "repeating cycle", C: "single test", D: "grade" }, ans: "B" },
+            { n: 10, q: "The progress cycle is Science → ___ → Innovation.", opts: { A: "Failure", B: "Technology", C: "Art", D: "History" }, ans: "B" }
+        ];
+
+        const partB = [
+            { n: 1, q: "A new idea or product is called an ____.", ans: "Innovation", alt: ["innovative"] },
+            { n: 2, q: "A limitation such as time or cost is a ____.", ans: "Constraint", alt: ["constraints", "limitation"] },
+            { n: 3, q: "Goals that define success are the ____.", ans: "Criteria", alt: ["criterias", "goal"] },
+            { n: 4, q: "Which EDP step means 'build the model'?", ans: "Create", alt: ["creating", "build"] },
+            { n: 5, q: "Which EDP step gathers performance data?", ans: "Test", alt: ["testing"] },
+            { n: 6, q: "AI and gene editing belong to which Age?", ans: "Intelligence Age", alt: ["intelligence"] },
+            { n: 7, q: "Drones and GM crops transform which industry?", ans: "Agriculture", alt: ["farming"] },
+            { n: 8, q: "Science asks 'WHY?'; technology asks ____?", ans: "HOW", alt: ["how?"] },
+            { n: 9, q: "The last EDP step (refine & repeat) is ____.", ans: "Improve", alt: ["improving"] },
+            { n: 10, q: "Solar cells & wind turbines serve which industry?", ans: "Energy", alt: ["power"] }
+        ];
+
+        let resultsData = {};
+
+        // Initialization
+        window.onload = function() {
+            document.getElementById('student-date').valueAsDate = new Date();
+            renderPartA();
+            renderPartB();
+            startTimer();
+        };
+
+        function renderPartA() {
+            const container = document.getElementById('part-a-container');
+            let html = '';
+            partA.forEach(item => {
+                html += `
+                <div class="question-card" id="qa-card-${item.n}">
+                    <div class="q-text"><span class="q-number">${item.n}.</span> ${item.q}</div>
+                    <div class="options-grid">
+                        ${Object.keys(item.opts).map(key => `
+                            <label class="option-label" onclick="selectRadio(${item.n}, '${key}')" id="lbl-a-${item.n}-${key}">
+                                <input type="radio" name="qa${item.n}" value="${key}">
+                                <strong>${key})</strong> &nbsp; ${item.opts[key]}
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderPartB() {
+            const container = document.getElementById('part-b-container');
+            let html = '';
+            partB.forEach(item => {
+                html += `
+                <div class="question-card">
+                    <div class="q-text"><span class="q-number">${item.n}.</span> ${item.q}</div>
+                    <input type="text" id="qb-${item.n}" class="short-input" placeholder="Enter answer...">
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function selectRadio(qNum, key) {
+            document.querySelectorAll(`#qa-card-${qNum} .option-label`).forEach(lbl => lbl.style.backgroundColor = "#f8fafc");
+            document.getElementById(`lbl-a-${qNum}-${key}`).style.backgroundColor = "#e0e7ff";
+            document.querySelector(`input[name="qa${qNum}"][value="${key}"]`).checked = true;
+        }
+
+        // Timer Logic
+        let totalSeconds = 20 * 60;
+        let timerInterval;
+
+        function startTimer() {
+            const timeDisplay = document.getElementById('time-left');
+            const timerContainer = document.getElementById('timer-display');
+            
+            timerInterval = setInterval(() => {
+                totalSeconds--;
+                let m = Math.floor(totalSeconds / 60);
+                let s = totalSeconds % 60;
+                timeDisplay.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                
+                if (totalSeconds <= 120) { timerContainer.classList.add('warning'); } // 2 min warning
+                if (totalSeconds <= 0) { clearInterval(timerInterval); processGrading(); }
+            }, 1000);
+        }
+
+        function confirmSubmission() {
+            if(confirm("Are you sure you want to submit your worksheet? You cannot change your answers after submitting.")) {
+                processGrading();
+            }
+        }
+
+        // Auto-Grading Logic
+        function processGrading() {
+            clearInterval(timerInterval);
+            
+            resultsData = {
+                studentName: document.getElementById('student-name').value || "Student",
+                studentClass: document.getElementById('student-class').value,
+                date: document.getElementById('student-date').value,
+                totalScore: 0,
+                partA: { score: 0, max: 10, items: [] },
+                partB: { score: 0, max: 10, items: [] },
+                partC: { score: 0, max: 5, userText: "", feedback: "" }
+            };
+
+            // Grade Part A
+            partA.forEach(item => {
+                let selected = document.querySelector(`input[name="qa${item.n}"]:checked`);
+                let userAns = selected ? selected.value : "";
+                let isCorrect = userAns === item.ans;
+                if(isCorrect) resultsData.partA.score++;
+                
+                resultsData.partA.items.push({
+                    q: item.q, uAns: userAns ? `${userAns}) ${item.opts[userAns]}` : "No Answer", 
+                    cAns: `${item.ans}) ${item.opts[item.ans]}`, isCorrect
+                });
+            });
+
+            // Grade Part B
+            partB.forEach(item => {
+                let userAns = document.getElementById(`qb-${item.n}`).value.trim();
+                let userAnsLower = userAns.toLowerCase();
+                let isCorrect = userAnsLower === item.ans.toLowerCase() || item.alt.includes(userAnsLower);
+                if(isCorrect) resultsData.partB.score++;
+                
+                resultsData.partB.items.push({
+                    q: item.q, uAns: userAns || "No Answer", cAns: item.ans, isCorrect
+                });
+            });
+
+            // Grade Part C (Keyword Matching)
+            let rawC = document.getElementById('part-c-answer').value;
+            let textC = rawC.toLowerCase();
+            let cScore = 0;
+            let cFeedback = [];
+
+            const edpKeywords = ["define", "ask", "imagine", "plan", "create", "test", "improve"];
+            let edpMatches = edpKeywords.filter(kw => textC.includes(kw)).length;
+            
+            // 0.5 points per EDP word, max 3.5
+            let edpPoints = Math.min(3.5, edpMatches * 0.5); 
+            cScore += edpPoints;
+            if(edpMatches >= 7) cFeedback.push(`✓ Excellent: Found all 7 EDP steps (${edpPoints} pts).`);
+            else cFeedback.push(`⚠ Partial: Found ${edpMatches}/7 EDP steps (${edpPoints} pts).`);
+
+            const techKeywords = ["steam", "train", "computer", "internet", "ai", "smart", "drone", "mri", "gps", "gene"];
+            let techFound = techKeywords.some(kw => textC.includes(kw));
+            if(techFound) {
+                cScore += 1.5;
+                cFeedback.push("✓ Excellent: Identified a valid technology example (+1.5 pts).");
+            } else {
+                cFeedback.push("✗ Missing: No clear historical technology example identified (+0 pts).");
+            }
+
+            // Rounding and assignment
+            resultsData.partC.score = Math.round(cScore); // Round to nearest whole number (max 5)
+            if(resultsData.partC.score > 5) resultsData.partC.score = 5;
+            
+            resultsData.partC.userText = rawC || "No Answer Provided.";
+            resultsData.partC.feedback = cFeedback.join(" ");
+            
+            // Total Tally
+            resultsData.totalScore = resultsData.partA.score + resultsData.partB.score + resultsData.partC.score;
+
+            // UI Transition
+            document.getElementById('timer-bar').style.display = 'none';
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('results-screen').style.display = 'block';
+            window.scrollTo(0,0);
+
+            let totalPct = Math.round((resultsData.totalScore / 25) * 100);
+            document.getElementById('final-score-text').innerText = `${resultsData.totalScore} / 25`;
+            document.getElementById('final-percentage-text').innerText = `${totalPct}% Final Grade`;
+        }
+
+        // Export MS Word Logic
+        window.generateWordReport = function() {
+            // Determine Strengths and Weaknesses dynamically
+            let aPct = (resultsData.partA.score / 10) * 100;
+            let bPct = (resultsData.partB.score / 10) * 100;
+            let cPct = (resultsData.partC.score / 5) * 100;
+
+            let strengths = "", weaknesses = "";
+            
+            if(aPct >= 80) strengths += "<li><strong>Part A (Multiple Choice):</strong> Excellent conceptual knowledge and recognition of key terminology.</li>";
+            else weaknesses += "<li><strong>Part A (Multiple Choice):</strong> Review basic definitions (Science vs. Tech) and associations between industries and technologies.</li>";
+
+            if(bPct >= 80) strengths += "<li><strong>Part B (Vocabulary):</strong> Strong active recall of key vocabulary and exact EDP step names.</li>";
+            else weaknesses += "<li><strong>Part B (Vocabulary):</strong> Practice spelling and active recall of core terms like 'Innovation', 'Constraint', and 'Criteria'.</li>";
+
+            if(cPct >= 80) strengths += "<li><strong>Part C (Application):</strong> Great ability to sequence the EDP framework and associate technology with history.</li>";
+            else weaknesses += "<li><strong>Part C (Application):</strong> Ensure you memorize the chronological order of the 7 EDP steps and can cite real-world examples.</li>";
+
+            if(!strengths) strengths = "<li>General understanding is present, but needs substantial reinforcement across all sections.</li>";
+            if(!weaknesses) weaknesses = "<li>Outstanding performance across the board. Maintain this level of excellence.</li>";
+
+            // Build Item Tables
+            const renderTableRows = (items) => {
+                return items.map((item, index) => {
+                    let color = item.isCorrect ? "#15803d" : "#b91c1c";
+                    let txt = item.isCorrect ? "Correct" : "Incorrect";
+                    return `
+                    <tr>
+                        <td style="border:1pt solid #ccc; padding:5pt; text-align:center;">${index + 1}</td>
+                        <td style="border:1pt solid #ccc; padding:5pt;">${item.q}</td>
+                        <td style="border:1pt solid #ccc; padding:5pt;">${item.uAns}</td>
+                        <td style="border:1pt solid #ccc; padding:5pt;">${item.cAns}</td>
+                        <td style="border:1pt solid #ccc; padding:5pt; color:${color}; font-weight:bold;">${txt}</td>
+                    </tr>`;
+                }).join("");
+            };
+
+            let wordHtml = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>Worksheet Grading Report</title>
+                    <style>
+                        body { font-family: 'Times New Roman', Times, serif; font-size: 12pt; color: #000; }
+                        h1 { color: #002147; text-align: center; border-bottom: 2px solid #CFB53B; padding-bottom: 10px; font-size: 24pt; text-transform: uppercase;}
+                        h2 { color: #002147; font-size: 16pt; margin-top: 20pt; text-transform: uppercase; border-bottom: 1px solid #ccc; padding-bottom: 3pt;}
+                        h3 { color: #002147; font-size: 14pt; margin-top: 15pt; }
+                        .header-info { margin-bottom: 20pt; padding: 10pt; background: #f8fafc; border: 1px solid #ccc; }
+                        .score-box { background-color: #f4f4f4; border: 2px solid #002147; padding: 15pt; text-align: center; margin-bottom: 20pt;}
+                        .insight-box { border-left: 4pt solid #CFB53B; padding-left: 10pt; margin-bottom: 15pt; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 10pt; font-size: 11pt; }
+                        th { background-color: #002147; color: white; padding: 5pt; border: 1pt solid #002147; text-align: left;}
+                    </style>
+                </head>
+                <body>
+                    <h1>Worksheet Assessment Report</h1>
+                    <div class="header-info">
+                        <p><strong>Student Name:</strong> ${resultsData.studentName}</p>
+                        <p><strong>Class:</strong> ${resultsData.studentClass}</p>
+                        <p><strong>Date:</strong> ${resultsData.date}</p>
+                    </div>
+                    
+                    <div class="score-box">
+                        <p style="font-size: 20pt; font-weight: bold; color: #002147; margin:0;">Total Score: ${resultsData.totalScore} / 25 (${Math.round((resultsData.totalScore/25)*100)}%)</p>
+                        <p style="font-size: 12pt; margin-top: 10pt;">
+                            Part A (MC): ${resultsData.partA.score}/10 | 
+                            Part B (Short Ans): ${resultsData.partB.score}/10 | 
+                            Part C (Short Resp): ${resultsData.partC.score}/5
+                        </p>
+                    </div>
+
+                    <h2>Performance Insights</h2>
+                    <h3>&#9733; Strengths</h3>
+                    <div class="insight-box"><ul>${strengths}</ul></div>
+
+                    <h3>&#9888; Areas for Improvement</h3>
+                    <div class="insight-box" style="border-left-color: #8B0000;"><ul>${weaknesses}</ul></div>
+
+                    <h2>Section Review: Part A (Multiple Choice)</h2>
+                    <table>
+                        <tr><th>#</th><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th></tr>
+                        ${renderTableRows(resultsData.partA.items)}
+                    </table>
+
+                    <h2>Section Review: Part B (Short Answer)</h2>
+                    <table>
+                        <tr><th>#</th><th>Question</th><th>Your Answer</th><th>Correct Answer</th><th>Result</th></tr>
+                        ${renderTableRows(resultsData.partB.items)}
+                    </table>
+
+                    <h2>Section Review: Part C (Short Response)</h2>
+                    <div style="border: 1pt solid #ccc; padding: 10pt; margin-top: 10pt;">
+                        <p><strong>Question:</strong> List the 7 EDP steps in the correct order and give ONE real example of a technology from any historical era.</p>
+                        <p><strong>Your Answer:</strong><br> <em>${resultsData.partC.userText}</em></p>
+                        <hr>
+                        <p><strong>Automated Grade:</strong> ${resultsData.partC.score} / 5</p>
+                        <p><strong>System Feedback:</strong> ${resultsData.partC.feedback}</p>
+                        <p><strong>Teacher Note:</strong> Part C is auto-graded via keyword matching. A teacher may manually review this score.</p>
+                    </div>
+
+                    <br><hr>
+                    <p style="text-align:center; font-size: 10pt; color: #555; font-style: italic;">End of Document.</p>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Worksheet_Report_${resultsData.studentName.replace(/\s+/g, '_')}.doc`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        };
+    </script>
+</body>
+</html>
